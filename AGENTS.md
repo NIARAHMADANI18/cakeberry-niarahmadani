@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Orders are created only by the `placeOrder` server function (service-role insert after verifying the caller); clients have no INSERT policy on orders. Why: prices and stock are computed on the server.
+- Custom cake options and prices live in `src/lib/custom-cake.ts`, shared by the studio UI and the server. Why: one source of truth for pricing.
+- Roles live in `user_roles` (`admin`, `client`); route gates are `_authenticated/_client` and `_authenticated/admin`. Why: role-separated areas.
+- Admin dashboard and report numbers come from the `sales_report` SQL function. Why: aggregates must cover all rows, not one page.
+- Product photos uploaded by admins go to the private `product-images` bucket and are stored as long-lived signed URLs. Why: public buckets are blocked in this workspace.
